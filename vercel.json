@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/thesis/supervisor",
+      "destination": "/thesis/index.html"
+    },
+    {
+      "source": "/thesis/supervisor/",
+      "destination": "/thesis/index.html"
+    },
+    {
+      "source": "/thesis/hatim",
+      "destination": "/thesis/index.html"
+    },
+    {
+      "source": "/thesis/hatim/",
+      "destination": "/thesis/index.html"
+    }
+  ]
+}
