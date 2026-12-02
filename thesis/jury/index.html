@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<title>تحكيم أداة البحث</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/fonts/tajarib/Tajarib-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Tajarib";src:url("/fonts/tajarib/Tajarib-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Tajarib";src:url("/fonts/tajarib/Tajarib-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Tajarib";src:url("/fonts/tajarib/Tajarib-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"TajaribDisp";src:url("/fonts/tajarib/TajaribDisp-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--soft:#f5f5f7;--ink:#1d1d1f;--sub:#6e6e73;--line:rgba(0,0,0,.10);--accent:#0071e3;--ok:#1e7d32;--warn:#a15c00;--bad:#c62828;
+  --ar:"Tajarib","Tajawal",-apple-system,system-ui,sans-serif;--disp:"TajaribDisp","Tajarib",system-ui,sans-serif;--ease:cubic-bezier(.25,.1,.25,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font-family:var(--ar);line-height:1.75;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header.hd{background:#fff;border-bottom:1px solid var(--line)}
+.thead{display:flex;gap:16px;align-items:center;padding:18px 0}
+.thead img{width:84px;height:auto;flex:none}
+.tinfo{border-inline-start:1px solid var(--line);padding-inline-start:16px;min-width:0}
+.torg{margin:0;color:var(--sub);font-size:13px}
+.thead h1{margin:2px 0;font-family:var(--disp);font-size:20px;line-height:1.5}
+.tmeta{margin:0;color:var(--sub);font-size:13px;display:flex;flex-wrap:wrap;gap:2px 14px}
+.card{background:#fff;border-radius:18px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2{font-family:var(--disp);font-size:19px;margin:0 0 6px;line-height:1.6}
+h3{font-size:16px;margin:18px 0 4px;color:#3a3a3c}
+p{margin:0 0 8px}
+.muted{color:var(--sub);font-size:14px}
+.note{background:#f0f6ff;border-radius:12px;padding:10px 14px;font-size:14px;margin:8px 0}
+label{display:block;font-size:13.5px;color:var(--sub);margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;color:inherit}
+textarea{min-height:64px;resize:vertical;line-height:1.8}
+input:focus,textarea:focus{outline:2px solid rgba(0,113,227,.35);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.item{border-top:1px solid var(--line);padding:14px 0}
+.dm .item:first-of-type{border-top:0}
+.itx{font-size:16.5px;margin:0 0 10px;line-height:1.9}
+.itx b{color:var(--sub);font-weight:500;margin-inline-end:6px}
+.qs{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.q{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--sub)}
+.seg{display:inline-flex;background:var(--soft);border-radius:980px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:980px;padding:5px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button.y[aria-pressed=true]{background:var(--ok)}
+.seg button.n[aria-pressed=true]{background:var(--bad)}
+.seg button.e[aria-pressed=true]{background:var(--warn)}
+.sug{margin-top:10px}
+.bar{position:sticky;bottom:0;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.ptxt{font-size:13.5px;color:var(--sub);white-space:nowrap}
+.prog{flex:1;height:6px;background:var(--soft);border-radius:6px;overflow:hidden;min-width:40px}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s var(--ease)}
+.btn{border:0;border-radius:980px;padding:10px 20px;font:inherit;font-size:15px;cursor:pointer;background:var(--accent);color:#fff;white-space:nowrap}
+.btn.soft{background:var(--soft);color:var(--ink)}
+.btn.small{font-size:13.5px;padding:7px 14px}
+.saved{font-size:12.5px;color:var(--sub)}
+.warn{color:var(--bad);font-size:13.5px;margin:8px 0 0}
+.thanks h2{color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;z-index:70;background:var(--ink);color:#fff;border-radius:980px;padding:10px 20px;font-size:14.5px;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:#b3261e}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+th{color:var(--sub);font-weight:500;font-size:12.5px}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center}
+.flag{color:var(--bad);font-weight:700;font-size:12.5px;white-space:nowrap}
+.okf{color:var(--ok);font-size:12.5px;white-space:nowrap}
+.sgl{margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:#3a3a3c}
+.sgl li{margin:2px 0}
+.tw{overflow-x:auto}
+.lnk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.lnk code{background:var(--soft);border-radius:8px;padding:4px 8px;font-size:12.5px;direction:ltr;word-break:break-all}
+.lock{text-align:center;padding:60px 0}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.thead img{width:60px}.thead h1{font-size:17px}.card{padding:16px}.qs{gap:8px 12px}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap thead" id="thead"><img src="/thesis/assets/kku-logo.svg" alt="شعار جامعة الملك خالد" width="84" height="66"><div class="tinfo"><h1>تحكيم أداة البحث</h1></div></div></header>
+<main class="wrap">
+  <section id="v-lock" class="lock" hidden><h2 id="lock-h"></h2><p class="muted" id="lock-p"></p></section>
+  <section id="v-judge" hidden></section>
+  <section id="v-results" hidden></section>
+</main>
+<div class="bar" id="bar" hidden><div class="wrap"><span class="ptxt" id="p-txt"></span><span class="prog"><i id="p-fill"></i></span><span class="saved" id="saved"></span><button class="btn" id="finish" type="button">إنهاء التحكيم</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="cfg">{"url": "https://kxemlvxumguoouxotgqe.supabase.co", "key": "sb_publishable_GaniRd3KVhMt-X9hJPa4tg_00zPIcbF"}</script>
+<script type="application/json" id="payload">{"iv": "7YgLLtJOsigpN6qt", "ct": "Hm8D+qD6FouIu3Cd1oF7+hLxjx9T7yK/NcT/mX9KfGzF5xlcpr39BSwCXl87kxDp2BPHNAPbNVK4g7VZ1Mw7TmCxvzEyYr2/3Z2HWf15NN9WkOp5sjnS/1A2oeyj1xE1j7As4Qax7giZO5nBBTFuLqINV2GAqQItVxHWyZatHvX7j3+ARnNSqZQqXpGBuK8uEr6zFDE59xNsxHVvVanb1pk9MU4lf2ZN6LtvetLFzezc0qOyubo2j8EsxQSpZFGvMCOfU26OaJf5AiuwWOnSGha+TzFo2n/NHH7Y+yZejcoNizPTsbGgb8QO5V9nP4DwJoPmHtXwj8FUBTNNRVJV5S14WYUYkF3rKMw7PnhmeDRs6Q6HyeIFBNymStLbrB1AT+Xeq/NbRsg5f6nNqF72iLvnko1ps8jDHUQ4CPZIzNt2TbbaY4fURGr6tM98vdEtg/3g+xK9LHccHUyVkJNbYlk6ilgDhjwL2f8U9R9w8utkW/WBXQUF2ARhb8KUTSon4xHmM6GeE+tEQUcCelgeTaTFDtX0tOw3ObzYXIyoeCfHXJBDQWqYvkpFtflIqqXj2Ne1d5z/khBycm+GaZqU+7oA++B84HSpk+FcbymsbR2ajMGiC2GhFlp8KQrM3Sa0736ZMlgIX+/H77V4EJOSMs6hGwvXEOUJ4zWaxa6uvrRzDTAk+flazCbsaV5VocuksLdQAJ6ZkarUnTvreeUlDJ7///8QBfbpPoKxNc9Ce+JNG/Lox3X8oD6MTQQGK8kCPpk9WK8mIFC5K2aljzNQksFv1jcOpF77uw5Yhpii1MsC8GDdV2Wuge3frqKKsXN1Lcad1GEdCR7tHmijMQIwgIQapwmR9X97JG6gF1Ibv7tvepMvPZYY4PLtuNOn8AmfN6aSnWl1G0UUkbJNN7iIUgMHTuZlYg5ssOQxrHt75g2wJyBV2XqthmqNJxE9aqw4Xl1r4NUieTOQ8jlpR4pwJmRpZ1Q/7ug3yAM5kwoA1B6+ySTjXeu/DkiyZjlLAtUfYQX1RgHClnnsRoQ6cSLNHu289ISawpnHUGNdpM88SqHNfPiKfffha5j8dU7ucLs="}</script>
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const CFG = JSON.parse($("#cfg").textContent);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const b64 = s => { const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+const hex = buf => Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, "0")).join("");
+const sha = async s => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+async function kdf(label, s) { return crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode(label + s)), "AES-GCM", false, ["decrypt"]); }
+async function unseal(key, blob) { return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(blob.iv) }, key, b64(blob.ct))); }
+const LS = {
+  get(k) { try { return localStorage.getItem("jury:" + k); } catch (e) { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem("jury:" + k) : localStorage.setItem("jury:" + k, v); } catch (e) {} }
+};
+let toastT;
+function toast(msg, err) { const t = $("#toast"); t.textContent = msg; t.classList.toggle("err", !!err); t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), err ? 4200 : 2400); }
+function lock(h, p) { $("#lock-h").textContent = h; $("#lock-p").textContent = p; $("#v-lock").hidden = false; }
+
+let D = null;                                  // {meta, tool, jk, adm}
+const H = { apikey: CFG.key };
+const S = { rows: {}, owner: "", pending: {}, timer: null, armed: false };
+async function api(method, query, body, prefer) {
+  const headers = Object.assign({}, H);
+  if (body) { headers["Content-Type"] = "application/json"; headers["Prefer"] = prefer || "return=representation"; }
+  const r = await fetch(CFG.url + "/rest/v1/thesis_judgments" + (query || ""), { method, headers, body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  if (r.status === 204) return null;
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+const V = () => D.tool.version;
+const domainsOf = ax => ax.domains && ax.domains.length ? ax.domains : [{ id: ax.id, title: "", items: ax.items || [] }];
+function allItems() { const out = []; for (const ax of D.tool.axes) for (const dm of domainsOf(ax)) for (const it of dm.items) out.push({ ax, dm, it }); return out; }
+const pct = (a, b) => b ? Math.round(100 * a / b) : null;
+const CRIT = [["fit", "ملائمة لمجالها"], ["clear", "واضحة الصياغة"], ["measures", "تقيس البعد المقصود"]];
+const DEC = [["keep", "تُبقى", "y"], ["edit", "تُعدَّل", "e"], ["drop", "تُحذف", "n"]];
+
+function header() {
+  const m = D.meta;
+  $("#thead").innerHTML = `<img src="/thesis/assets/kku-logo.svg" alt="شعار جامعة الملك خالد" width="84" height="66"><div class="tinfo"><p class="torg">${esc(m.org || "")}</p>
+    <h1>${esc(D.tool.title || "تحكيم أداة البحث")}</h1><p class="tmeta"><span>${esc(m.title)}</span><span>الباحث: <b>${esc(m.researcher)}</b></span><span>المشرف: <b>${esc(m.supervisor)}</b></span></p></div>`;
+}
+
+/* ---------- the judge's form ---------- */
+const row = id => S.rows[id] || {};
+function judgeInfo() { return { name: $("#j-name").value.trim(), rank: $("#j-rank").value.trim(), spec: $("#j-spec").value.trim(), org: $("#j-org").value.trim(), done: !!(row("_judge").judge || {}).done }; }
+function segHTML(id, field, opts, val) {
+  return `<span class="seg" role="group" data-i="${esc(id)}" data-f="${field}">${opts.map(([v, l, c]) => `<button type="button" class="${c || ""}" data-v="${v}" aria-pressed="${String(val === v || String(val) === v)}">${l}</button>`).join("")}</span>`;
+}
+function renderJudge() {
+  const t = D.tool, j = row("_judge").judge || {};
+  const yn = [["true", "نعم", "y"], ["false", "لا", "n"]];
+  let h = `<div class="card"><h2>${esc(t.title || "تحكيم أداة البحث")}</h2>${(t.intro || []).map(p => `<p>${esc(p)}</p>`).join("")}
+    <div class="note">لكل عبارة: هل هي ملائمة لمجالها، وواضحة الصياغة، وتقيس البعد المقصود؟ ثم القرار: تُبقى أو تُعدَّل أو تُحذف، مع الصياغة المقترحة عند التعديل. ويُحفظ كل اختيار تلقائيًا، ويمكنكم العودة إلى الرابط نفسه لإكمال التحكيم أو تعديله.</div></div>
+    <div class="card"><h2>بيانات المحكّم</h2><div class="grid">
+      <div><label for="j-name">الاسم</label><input id="j-name" autocomplete="name" maxlength="120" value="${esc(j.name || "")}"></div>
+      <div><label for="j-rank">الرتبة العلمية</label><input id="j-rank" maxlength="60" value="${esc(j.rank || "")}"></div>
+      <div><label for="j-spec">التخصص</label><input id="j-spec" maxlength="120" value="${esc(j.spec || "")}"></div>
+      <div><label for="j-org">جهة العمل</label><input id="j-org" maxlength="160" value="${esc(j.org || "")}"></div></div></div>`;
+  let n = 0;
+  for (const ax of t.axes) {
+    h += `<div class="card ax"><h2>${esc(ax.title)}</h2>${ax.note ? `<p class="muted">${esc(ax.note)}</p>` : ""}`;
+    for (const dm of domainsOf(ax)) {
+      h += `<div class="dm">${dm.title ? `<h3>${esc(dm.title)}</h3>` : ""}`;
+      for (const it of dm.items) {
+        n++; const r = row(it.id), dec = r.decision || "";
+        h += `<div class="item" data-item="${esc(it.id)}"><p class="itx"><b>${n}.</b>${esc(it.text)}</p><div class="qs">
+          ${CRIT.map(([f, l]) => `<span class="q">${l}${segHTML(it.id, f, yn, r[f] == null ? "" : String(r[f]))}</span>`).join("")}
+          <span class="q">القرار${segHTML(it.id, "decision", DEC, dec)}</span></div>
+          <div class="sug" ${dec === "edit" || dec === "drop" ? "" : "hidden"}><label>${dec === "drop" ? "سبب الحذف (اختياري)" : "الصياغة المقترحة"}</label><textarea data-i="${esc(it.id)}" data-f="suggestion" maxlength="4000">${esc(r.suggestion || "")}</textarea></div></div>`;
+      }
+      h += `<label for="add-${esc(dm.id)}">عبارات تقترحون إضافتها${dm.title ? " إلى هذا المجال" : " إلى هذا المحور"} (اختياري)</label><textarea id="add-${esc(dm.id)}" data-i="_add:${esc(dm.id)}" data-f="suggestion" maxlength="4000">${esc(row("_add:" + dm.id).suggestion || "")}</textarea></div>`;
+    }
+    h += "</div>";
+  }
+  h += `<div class="card"><h2>ملاحظات عامة على الأداة</h2><p class="muted">على المقدمة، أو التدريج، أو البيانات الأولية، أو طول الأداة، أو غير ذلك.</p><textarea data-i="_notes" data-f="suggestion" maxlength="4000">${esc(row("_notes").suggestion || "")}</textarea></div>
+    <div class="card thanks" id="thanks" ${j.done ? "" : "hidden"}><h2>شكرًا لكم على تحكيم الأداة</h2><p>وصلت تقديراتكم إلى الباحث. ويمكنكم العودة إلى الرابط نفسه لتعديلها متى شئتم.</p></div>`;
+  $("#v-judge").innerHTML = h; $("#v-judge").hidden = false; $("#bar").hidden = false;
+  progress();
+}
+function progress() {
+  const all = allItems(), done = all.filter(x => row(x.it.id).decision).length;
+  $("#p-txt").textContent = `قُيّمت ${done} من ${all.length}`;
+  $("#p-fill").style.width = (all.length ? 100 * done / all.length : 0) + "%";
+  $("#finish").textContent = (row("_judge").judge || {}).done ? "تحديث التحكيم" : "إنهاء التحكيم";
+}
+function queue(id) { S.pending[id] = true; $("#saved").textContent = "…"; clearTimeout(S.timer); S.timer = setTimeout(flush, 600); }
+async function flush() {
+  const ids = Object.keys(S.pending); S.pending = {}; if (!ids.length) return;
+  const now = new Date().toISOString();
+  // every row of one request carries the same columns, as a bulk upsert needs
+  const body = ids.map(id => {
+    const r = row(id);
+    return { tool_version: V(), owner: S.owner, item: id, judge: id === "_judge" ? (r.judge || {}) : {}, fit: r.fit ?? null, clear: r.clear ?? null,
+      measures: r.measures ?? null, decision: r.decision || null, suggestion: r.suggestion || null, updated_at: now };
+  });
+  try {
+    await api("POST", "?on_conflict=owner,tool_version,item", body, "resolution=merge-duplicates,return=minimal");
+    $("#saved").textContent = "حُفظ";
+  } catch (e) { ids.forEach(id => S.pending[id] = true); $("#saved").textContent = "لم يُحفظ"; toast("تعذر الحفظ. تحقق من الاتصال؛ ستُعاد المحاولة.", true); clearTimeout(S.timer); S.timer = setTimeout(flush, 4000); }
+}
+function bindJudge() {
+  $("#v-judge").addEventListener("click", e => {
+    const b = e.target.closest(".seg button"); if (!b) return;
+    const seg = b.parentElement, id = seg.dataset.i, f = seg.dataset.f, v = b.dataset.v;
+    const r = S.rows[id] = Object.assign({}, row(id));
+    const cur = f === "decision" ? r.decision : r[f] == null ? "" : String(r[f]);
+    const nv = cur === v ? null : v;   // pressing the chosen answer again clears it
+    if (f === "decision") r.decision = nv; else r[f] = nv == null ? null : nv === "true";
+    $$("button", seg).forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === nv)));
+    if (f === "decision") {
+      const box = $(`.item[data-item="${CSS.escape(id)}"] .sug`);
+      box.hidden = !(nv === "edit" || nv === "drop");
+      $("label", box).textContent = nv === "drop" ? "سبب الحذف (اختياري)" : "الصياغة المقترحة";
+      if (nv === "edit" && !$("textarea", box).value) { const it = allItems().find(x => x.it.id === id); $("textarea", box).value = it ? it.it.text : ""; r.suggestion = $("textarea", box).value; $("textarea", box).focus(); }
+    }
+    queue(id); progress();
+  });
+  $("#v-judge").addEventListener("input", e => {
+    const t = e.target;
+    if (t.matches("textarea[data-i]")) { const id = t.dataset.i; S.rows[id] = Object.assign({}, row(id), { suggestion: t.value }); queue(id); }
+    if (t.matches("#j-name,#j-rank,#j-spec,#j-org")) { S.rows._judge = Object.assign({}, row("_judge"), { judge: judgeInfo() }); queue("_judge"); }
+  });
+  $("#finish").onclick = async () => {
+    const j = judgeInfo();
+    if (!j.name) { toast("اكتبوا الاسم في بيانات المحكّم أولًا.", true); $("#j-name").focus(); return; }
+    const left = allItems().filter(x => !row(x.it.id).decision).length;
+    if (left && !S.armed) { S.armed = true; toast(`بقيت ${left} عبارة دون قرار. اضغطوا مرة أخرى للإنهاء.`); setTimeout(() => S.armed = false, 5000); return; }
+    S.armed = false;
+    S.rows._judge = Object.assign({}, row("_judge"), { judge: Object.assign(j, { done: true, done_at: new Date().toISOString() }) });
+    queue("_judge"); clearTimeout(S.timer); await flush();
+    $("#thanks").hidden = false; progress(); $("#thanks").scrollIntoView({ block: "center", behavior: "smooth" });
+  };
+  addEventListener("pagehide", () => { if (Object.keys(S.pending).length) flush(); });
+}
+
+/* ---------- the researcher's results ---------- */
+async function renderResults() {
+  let rows;
+  try { rows = (await api("GET", `?tool_version=eq.${encodeURIComponent(V())}&select=*&order=created_at.asc`)) || []; }
+  catch (e) { return lock("تعذر تحميل نتائج التحكيم.", "تحقق من الاتصال ثم أعد تحميل الصفحة."); }
+  const by = {};
+  for (const r of rows) (by[r.owner] = by[r.owner] || {})[r.item] = r;
+  const judges = Object.entries(by).map(([o, m]) => ({ o, j: (m._judge && m._judge.judge) || {}, m }));
+  const all = allItems();
+  const stat = it => {
+    const rs = judges.map(x => x.m[it.id]).filter(Boolean);
+    const s = { n: rs.filter(r => r.decision).length, keep: 0, edit: 0, drop: 0, sug: [] };
+    for (const [f] of CRIT) { const v = rs.filter(r => r[f] != null); s[f] = pct(v.filter(r => r[f]).length, v.length); s[f + "N"] = v.length; }
+    for (const r of rs) { if (r.decision) s[r.decision]++; if (r.suggestion) { const jd = judges.find(x => x.m[it.id] === r); s.sug.push({ who: (jd && jd.j.name) || "محكّم", d: r.decision, t: r.suggestion }); } }
+    s.flag = s.n > 0 && (CRIT.some(([f]) => s[f] != null && s[f] < 80) || pct(s.drop, s.n) >= 20);
+    return s;
+  };
+  D.stats = all.map(x => ({ x, s: stat(x.it) }));
+  const link = location.origin + location.pathname + "#" + location.hash.slice(1).split(".")[0];
+  const done = judges.filter(x => x.j.done).length;
+  let h = `<div class="card"><h2>نتائج التحكيم</h2><p class="muted">الإصدار ${esc(V())} · المحكّمون: ${judges.length}، أنهى منهم ${done}. تُعلَّم العبارة «تحتاج مراجعة» إذا قلّ أي معيار عن 80٪ أو بلغ اقتراح حذفها 20٪ فأكثر.</p>
+    <div class="lnk"><span>رابط المحكّمين:</span><code id="jlink">${esc(link)}</code><button class="btn soft small" type="button" id="copy-link">نسخ</button><button class="btn small" type="button" id="res-xlsx">تنزيل النتائج (Excel)</button></div></div>
+    <div class="card"><h2>المحكّمون</h2><div class="tw"><table><thead><tr><th>الاسم</th><th>الرتبة</th><th>التخصص</th><th>جهة العمل</th><th>قيّم</th><th>الحالة</th></tr></thead><tbody>
+    ${judges.map(x => `<tr><td>${esc(x.j.name || "لم يكتب اسمه")}</td><td>${esc(x.j.rank || "")}</td><td>${esc(x.j.spec || "")}</td><td>${esc(x.j.org || "")}</td><td class="num">${all.filter(a => (x.m[a.it.id] || {}).decision).length}/${all.length}</td><td>${x.j.done ? '<span class="okf">أنهى</span>' : "لم ينهِ"}</td></tr>`).join("") || '<tr><td colspan="6" class="muted">لم يبدأ أي محكّم بعد.</td></tr>'}
+    </tbody></table></div></div>`;
+  let n = 0;
+  for (const ax of D.tool.axes) {
+    h += `<div class="card"><h2>${esc(ax.title)}</h2>`;
+    for (const dm of domainsOf(ax)) {
+      h += `${dm.title ? `<h3>${esc(dm.title)}</h3>` : ""}<div class="tw"><table><thead><tr><th>م</th><th>العبارة</th><th>ن</th><th>ملائمة</th><th>واضحة</th><th>تقيس</th><th>تُبقى/تُعدَّل/تُحذف</th><th></th></tr></thead><tbody>`;
+      for (const it of dm.items) {
+        n++; const s = D.stats.find(z => z.x.it === it).s, p = v => v == null ? "—" : v + "٪";
+        h += `<tr data-item="${esc(it.id)}"><td class="num">${n}</td><td>${esc(it.text)}${s.sug.length ? `<ul class="sgl">${s.sug.map(g => `<li><b>${esc(g.who)}</b> (${g.d === "drop" ? "حذف" : "تعديل"}): ${esc(g.t)}</li>`).join("")}</ul>` : ""}</td>
+          <td class="num">${s.n}</td><td class="num">${p(s.fit)}</td><td class="num">${p(s.clear)}</td><td class="num">${p(s.measures)}</td><td class="num">${s.keep}/${s.edit}/${s.drop}</td>
+          <td>${s.n ? (s.flag ? '<span class="flag">تحتاج مراجعة</span>' : '<span class="okf">مقبولة</span>') : ""}</td></tr>`;
+      }
+      h += "</tbody></table></div>";
+      const adds = judges.filter(x => x.m["_add:" + dm.id] && x.m["_add:" + dm.id].suggestion);
+      if (adds.length) h += `<p class="muted" style="margin-top:10px">عبارات مقترحة للإضافة:</p><ul class="sgl">${adds.map(x => `<li><b>${esc(x.j.name || "محكّم")}</b>: ${esc(x.m["_add:" + dm.id].suggestion)}</li>`).join("")}</ul>`;
+    }
+    h += "</div>";
+  }
+  const notes = judges.filter(x => x.m._notes && x.m._notes.suggestion);
+  h += `<div class="card"><h2>الملاحظات العامة</h2>${notes.length ? `<ul class="sgl">${notes.map(x => `<li><b>${esc(x.j.name || "محكّم")}</b>: ${esc(x.m._notes.suggestion)}</li>`).join("")}</ul>` : '<p class="muted">لا ملاحظات عامة بعد.</p>'}</div>`;
+  D.judges = judges;
+  $("#v-results").innerHTML = h; $("#v-results").hidden = false;
+  $("#copy-link").onclick = async () => { try { await navigator.clipboard.writeText(link); toast("نُسخ رابط المحكّمين."); } catch (e) { toast("تعذر النسخ؛ انسخ الرابط يدويًا.", true); } };
+  $("#res-xlsx").onclick = () => resultsXlsx().catch(e => { console.warn(e); toast("تعذر إعداد الملف.", true); });
+}
+/* the results as an Excel file, written directly as Office Open XML */
+async function resultsXlsx() {
+  if (!window.ReportLib) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "/thesis/assets/report.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const X = window.ReportLib;
+  const xe = s => String(s ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const L = i => String.fromCharCode(65 + i);
+  const cell = (ref, v, s) => typeof v === "number" ? `<c r="${ref}" s="${s}"><v>${v}</v></c>` : `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`;
+  const sheet = (cols, rows) => {
+    const body = [`<row r="1">${cols.map((c, i) => cell(L(i) + 1, c[0], 2)).join("")}</row>`].concat(rows.map((r, k) => `<row r="${k + 2}">${r.map((v, i) => cell(L(i) + (k + 2), v == null ? "" : v, 1)).join("")}</row>`));
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+      + `<cols>${cols.map((c, i) => `<col min="${i + 1}" max="${i + 1}" width="${c[1]}" customWidth="1"/>`).join("")}</cols><sheetData>${body.join("")}</sheetData><autoFilter ref="A1:${L(cols.length - 1)}${rows.length + 1}"/></worksheet>`;
+  };
+  let n = 0;
+  const s1 = sheet([["المحور", 26], ["المجال", 20], ["م", 5], ["العبارة", 60], ["ن", 5], ["ملائمة ٪", 9], ["واضحة ٪", 9], ["تقيس ٪", 9], ["تُبقى", 7], ["تُعدَّل", 7], ["تُحذف", 7], ["الحكم", 12], ["الصياغات والأسباب المقترحة", 70]],
+    D.stats.map(({ x, s }) => [x.ax.title, x.dm.title || "", ++n, x.it.text, s.n, s.fit, s.clear, s.measures, s.keep, s.edit, s.drop, s.n ? (s.flag ? "تحتاج مراجعة" : "مقبولة") : "", s.sug.map(g => `${g.who} (${g.d === "drop" ? "حذف" : "تعديل"}): ${g.t}`).join("\n")]));
+  const all = allItems();
+  const s2 = sheet([["الاسم", 28], ["الرتبة العلمية", 16], ["التخصص", 26], ["جهة العمل", 30], ["قيّم", 8], ["أنهى", 8]],
+    D.judges.map(x => [x.j.name || "", x.j.rank || "", x.j.spec || "", x.j.org || "", all.filter(a => (x.m[a.it.id] || {}).decision).length, x.j.done ? "نعم" : "لا"]));
+  const extra = [];
+  for (const ax of D.tool.axes) for (const dm of domainsOf(ax)) for (const x of D.judges) { const r = x.m["_add:" + dm.id]; if (r && r.suggestion) extra.push([ax.title, dm.title || "", "اقتراح إضافة", x.j.name || "", r.suggestion]); }
+  for (const x of D.judges) if (x.m._notes && x.m._notes.suggestion) extra.push(["", "", "ملاحظة عامة", x.j.name || "", x.m._notes.suggestion]);
+  const s3 = sheet([["المحور", 26], ["المجال", 20], ["النوع", 14], ["المحكّم", 24], ["النص", 80]], extra);
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD9D9D9"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top" readingOrder="2"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center" horizontal="center" readingOrder="2"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const names = ["العبارات", "المحكمون", "الإضافات والملاحظات"];
+  const files = {
+    "[Content_Types].xml": head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+      + names.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("") + '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+    "_rels/.rels": head + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    "xl/workbook.xml": head + `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${REL}"><sheets>${names.map((nm, i) => `<sheet name="${nm}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`,
+    "xl/_rels/workbook.xml.rels": head + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${names.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${REL}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId9" Type="${REL}/styles" Target="styles.xml"/></Relationships>`,
+    "xl/worksheets/sheet1.xml": s1, "xl/worksheets/sheet2.xml": s2, "xl/worksheets/sheet3.xml": s3, "xl/styles.xml": styles
+  };
+  const zipped = X.zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, X.strToU8(v)])), { level: 6 });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([zipped], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+  a.download = `نتائج_تحكيم_الأداة_${V()}.xlsx`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+/* ---------- boot: #JURY for a judge, #JURY.ADMIN for the researcher's results ---------- */
+async function boot() {
+  const [k, a] = location.hash.slice(1).split("&")[0].split(".");
+  if (!k) return lock("صفحة خاصة.", "افتحوا الصفحة من الرابط الذي وصلكم.");
+  if (!window.crypto || !crypto.subtle) return lock("المتصفح غير مدعوم.", "افتحوا الرابط في متصفح حديث مثل Safari أو Chrome.");
+  try { D = JSON.parse(await unseal(await kdf("thesis-jury:", k), JSON.parse($("#payload").textContent))); }
+  catch (e) { return lock("تعذر فتح الصفحة.", "تأكدوا أن الرابط كامل كما وصلكم."); }
+  header();
+  if (!allItems().length) return lock("لم تُنشر أداة البحث للتحكيم بعد.", "سيصلكم الرابط حين تكون الأداة جاهزة للتحكيم.");
+  if (a) {
+    try { H["x-admin-key"] = await sha(await unseal(await kdf("thesis-admin:", a), D.adm)); }
+    catch (e) { return lock("تعذر فتح النتائج.", "رابط النتائج غير صحيح."); }
+    document.title = "نتائج تحكيم أداة البحث";
+    return renderResults();
+  }
+  H["x-jury-key"] = await sha(D.jk);
+  let tok = LS.get("device"); if (!tok) { const u = new Uint8Array(24); crypto.getRandomValues(u); tok = hex(u); LS.set("device", tok); }
+  S.owner = await sha("owner:" + tok); H["x-owner"] = S.owner;
+  try { for (const r of (await api("GET", `?tool_version=eq.${encodeURIComponent(V())}&select=*`)) || []) S.rows[r.item] = r; }
+  catch (e) { toast("تعذر تحميل تقديراتكم السابقة. تحقق من الاتصال.", true); }
+  renderJudge(); bindJudge();
+}
+boot();
+})();
+</script>
+</body>
+</html>
