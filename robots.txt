@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /thesis/
 
 Sitemap: https://hatim.sa/sitemap.xml
