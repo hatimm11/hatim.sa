@@ -9,6 +9,14 @@
       "destination": "/thesis/index.html"
     },
     {
+      "source": "/thesis/read",
+      "destination": "/thesis/index.html"
+    },
+    {
+      "source": "/thesis/read/",
+      "destination": "/thesis/index.html"
+    },
+    {
       "source": "/thesis/hatim",
       "destination": "/thesis/index.html"
     },
