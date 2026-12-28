@@ -137,6 +137,7 @@
     el.style.removeProperty('text-align');
     el.style.removeProperty('text-align-last');
     el.style.removeProperty('text-wrap');
+    el.style.removeProperty('overflow-wrap');
     delete el.dataset.kashida;
   }
 
@@ -157,6 +158,8 @@
     let lines = groupLines(words, tol);
     if (lines.length < 2 || !(k > 0.5)) { setAlign(el, 'justify'); return; }
     const sig = signature(lines);
+    // A frozen line that overflows by a hair must not break inside a word.
+    el.style.setProperty('overflow-wrap', 'normal', 'important');
     freeze(el, lines);
     lines = groupLines(words, tol);
     if (signature(lines) !== sig) {

@@ -40,6 +40,11 @@ summary:hover{text-decoration:underline}
 .project-details dl{margin-top:12px;font-size:15px;line-height:1.75}
 .project-details dt{font-weight:700;margin-top:12px}
 .project-details dd{color:var(--sub);margin-top:4px}
+.project-details dd+dd{margin-top:8px}
+.project-details dd strong{color:var(--ink);font-weight:500}
+.project-copy>p:not([class])+p:not([class]){margin-top:12px}
+.project-copy>p:not([class])+.project-note{margin-top:12px}
+.about .subh{margin-top:56px}
 .row .d{max-width:66ch}
 .row .tag{font-size:14px}
 .diss{margin-top:32px}
