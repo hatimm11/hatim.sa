@@ -27,6 +27,7 @@ main:focus{outline:none}
 .project-facts{display:flex;flex-wrap:wrap;gap:14px 32px;list-style:none;margin:24px 0}
 .project-facts li{font-size:14px;color:var(--sub)}
 .project-facts strong{display:block;font-size:2rem;color:var(--ink);font-weight:700;line-height:1.25}
+.project-facts.facts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:18px 40px}
 .project-copy .project-note{font-size:15px;margin-bottom:22px}
 .project-preview{align-self:center;margin:0}
 .project-preview img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;border:1px solid var(--line);border-radius:20px;background:var(--soft);box-shadow:0 1px 3px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05)}
@@ -40,6 +41,11 @@ summary:hover{text-decoration:underline}
 .project-details dl{margin-top:12px;font-size:15px;line-height:1.75}
 .project-details dt{font-weight:700;margin-top:12px}
 .project-details dd{color:var(--sub);margin-top:4px}
+.project-details dd+dd{margin-top:8px}
+.project-details dd strong{color:var(--ink);font-weight:500}
+.project-copy>p:not([class])+p:not([class]){margin-top:12px}
+.project-copy>p:not([class])+.project-note{margin-top:12px}
+.about .subh{margin-top:56px}
 .row .d{max-width:66ch}
 .row .tag{font-size:14px}
 .diss{margin-top:32px}
